@@ -444,6 +444,15 @@ test_that("rounding works across DST", {
   expect_equal(time_ceiling(x, "day"), as.POSIXct("2017-11-06", tz = "America/New_York"))
 })
 
+test_that("time_ceiling keeps both occurrences of a repeated boundary", {
+  x <- ctutc(c("2024-11-03 06:00:00", "2024-11-03 07:00:00"))
+  attr(x, "tzone") <- "America/Chicago"
+  expect_identical(time_ceiling(x, "hour"), x)
+
+  x <- x + 15 * 60
+  expect_identical(time_ceiling(x, "15 mins"), x)
+})
+
 test_that("Ceiling for partials (Date) rounds up on boundary", {
   expect_identical(time_ceiling(as.Date("2012-09-27"), "day"), ymd("2012-09-28"))
   expect_identical(time_ceiling(as.Date("2012-09-01"), "day"), ymd("2012-09-02"))
