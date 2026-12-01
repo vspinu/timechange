@@ -134,8 +134,8 @@ inline double ct2posix4ceiling(const T& ct,
                                const bool check_boundary,
                                const double rem = 0.0) noexcept {
   if (check_boundary && rem == 0 && cs_orig == ct - N) {
-    time_point tpnew = cctz::convert(cs_orig, tz);
-    return tpnew.time_since_epoch().count();
+    // A repeated civil time can refer to two different instants.
+    return tp_orig.time_since_epoch().count();
   } else {
     cctz::time_zone::civil_lookup cl = tz.lookup(ct);
     return civil_lookup_to_posix(
